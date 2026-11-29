@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ArtCode · Sites para corretores</title>
+<meta name="description" content="Sites, link na bio e perfil no Google para corretores de imóveis que já têm audiência e querem passar mais confiança.">
+<meta property="og:title" content="ArtCode · Sites para corretores">
+<meta property="og:description" content="Seu Instagram atrai. Seu site convence. Veja modelos e receba o contato do nosso time.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/artcode-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Cormorant+Garamond:wght@500;600;700&family=Sora:wght@500;600;700;800&family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* ArtCode: preto, branco e vermelho. Palco escuro, conteúdo em papel branco onde precisa ser lido. */
+:root {
+  --black: #000; --ink: #0A0A0A; --white: #fff; --red: #D0021B; --red-deep: #9B0A1A; --red-soft: #FCE8EA;
+  --line: #222; --muted: #9A9A9A; --paper: #F6F6F4; --paper-line: #E4E4E0; --paper-muted: #5B5B57;
+  --f: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--black); color: var(--white); font-family: var(--f); font-size: 16px; line-height: 1.55; overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.wrap { width: min(1240px, 100%); margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.disp { font-weight: 900; font-stretch: 125%; letter-spacing: -.045em; line-height: .95; }
+
+/* ---------- logo ---------- */
+.logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo svg { width: 40px; height: 40px; flex: none; }
+.logo .wm { font-weight: 900; font-stretch: 125%; letter-spacing: -.02em; font-size: 22px; line-height: 1; }
+.logo .wm b { color: var(--red); font-weight: 900; }
+.cursor { animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- botões com movimento ---------- */
+.btn { position: relative; display: inline-flex; align-items: center; gap: 14px; padding: 8px 8px 8px 24px; border-radius: 999px; border: 0; font-weight: 800; font-size: 16px; text-decoration: none; cursor: pointer; overflow: hidden; isolation: isolate; white-space: nowrap; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+.btn > * { position: relative; z-index: 2; }
+.btn .arr { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.btn::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.5) 50%, transparent 65%); transform: translateX(-130%); animation: shine 3.6s ease-in-out infinite; pointer-events: none; }
+@keyframes shine { 0%, 55% { transform: translateX(-130%); } 80%, 100% { transform: translateX(130%); } }
+.btn:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -14px rgba(208,2,27,.65); }
+.btn:hover .arr { transform: rotate(-45deg); }
+.btn-red { background: var(--red); color: var(--white); }
+.btn-red .arr { background: var(--white); color: var(--red); }
+.btn-white { background: var(--white); color: var(--black); }
+.btn-white .arr { background: var(--black); color: var(--white); }
+.btn-ghost { padding: 14px 24px; background: transparent; color: var(--white); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35); }
+.btn-ghost::after { animation: none; background: var(--white); transform: translateY(101%); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.btn-ghost:hover { color: var(--black); box-shadow: inset 0 0 0 1.5px var(--white); }
+.btn-ghost:hover::after { transform: none; }
+.btn-sm { font-size: 14px; padding: 6px 6px 6px 18px; gap: 10px; }
+.btn-sm .arr { width: 32px; height: 32px; }
+
+/* ---------- topo ---------- */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(0,0,0,.72); backdrop-filter: blur(14px); border-bottom: 1px solid #141414; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: #000; }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 72px; }
+.nav-links { display: flex; gap: 6px; }
+.nav-links a { text-decoration: none; color: #cfcfcf; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; transition: background .25s, color .25s; }
+.nav-links a:hover { background: #161616; color: var(--white); }
+@media (max-width: 860px) { .nav-links { display: none; } }
+
+/* ---------- hero ---------- */
+.hero { position: relative; padding-block: 72px 40px; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: -20% -10% auto auto; width: 70vw; height: 70vw; background: radial-gradient(circle, rgba(208,2,27,.32), transparent 62%); pointer-events: none; }
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: #e6e6e6; padding: 8px 14px 8px 10px; border: 1px solid #2a2a2a; border-radius: 999px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); position: relative; flex: none; }
+.dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--red); animation: ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
+@keyframes ping { 75%, 100% { transform: scale(3); opacity: 0; } }
+.hero h1 { font-size: clamp(44px, 5.6vw, 82px); margin: 24px 0 22px; }
+.hero h1 .ln { display: block; overflow: hidden; padding-bottom: .06em; }
+.hero h1 .ln > span { display: block; animation: rise 1s cubic-bezier(.2,.8,.2,1) both; }
+.hero h1 .ln:nth-child(2) > span { animation-delay: .12s; color: var(--red); }
+@keyframes rise { from { transform: translateY(110%); } }
+.hero p.lead { font-size: 19px; color: #cfcfcf; max-width: 560px; margin: 0; }
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+.hero-proof { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 36px; padding-top: 24px; border-top: 1px solid #1d1d1d; }
+.hero-proof div { font-size: 14px; color: var(--muted); max-width: 170px; }
+.hero-proof b { display: block; color: var(--white); font-size: 15px; }
+.hero-stage { position: relative; height: 620px; }
+.hs-browser { position: absolute; right: 0; top: 30px; width: 92%; border-radius: 14px; overflow: hidden; background: #151515; box-shadow: 0 50px 90px -30px rgba(208,2,27,.45), 0 0 0 1px #262626; animation: floatA 8s ease-in-out infinite; }
+.hs-phone { position: absolute; left: 0; bottom: 0; width: 210px; border-radius: 34px; padding: 8px; background: #141414; box-shadow: 0 40px 80px -24px rgba(0,0,0,.9), 0 0 0 1px #2b2b2b; animation: floatB 9s ease-in-out infinite; }
+@keyframes floatA { 50% { transform: translateY(-10px); } }
+@keyframes floatB { 50% { transform: translateY(12px); } }
+.bar { display: flex; align-items: center; gap: 10px; padding: 9px 12px; }
+.bar i { width: 10px; height: 10px; border-radius: 50%; background: #333; display: block; }
+.bar .url { flex: 1; min-width: 0; font-size: 12px; color: #aaa; background: #0c0c0c; border-radius: 999px; padding: 3px 12px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 960px) { .hero .wrap { grid-template-columns: 1fr; } .hero-stage { height: 480px; } }
+@media (max-width: 520px) { .hero-stage { height: 380px; } .hs-phone { width: 150px; border-radius: 26px; padding: 6px; } }
+
+.marq { border-block: 1px solid #1a1a1a; overflow: hidden; padding: 18px 0; background: #050505; }
+.marq-t { display: flex; width: max-content; animation: marq 30s linear infinite; }
+.marq-t span { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; font-weight: 900; font-stretch: 125%; font-size: 26px; letter-spacing: -.02em; white-space: nowrap; }
+.marq-t i { width: 10px; height: 10px; background: var(--red); transform: rotate(45deg); display: inline-block; }
+.marq-t em { font-style: normal; color: var(--red); }
+@keyframes marq { to { transform: translateX(-50%); } }
+
+/* ---------- seções ---------- */
+.sec { padding-block: 110px; }
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 48px; flex-wrap: wrap; }
+.kick { font-size: 14px; font-weight: 800; color: var(--red); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+.kick::before { content: ""; width: 26px; height: 2px; background: currentColor; }
+.sec h2 { font-size: clamp(38px, 5.4vw, 72px); margin: 0; max-width: 820px; text-wrap: balance; }
+.sec-head p { margin: 0; color: var(--muted); max-width: 380px; }
+.tag-ill { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: #bdbdbd; border: 1px dashed #444; border-radius: 999px; padding: 5px 12px; }
+
+/* ---------- vitrine de modelos ---------- */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+.tab { border: 1px solid #2a2a2a; background: transparent; color: #cfcfcf; border-radius: 999px; padding: 10px 18px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; transition: background .3s, color .3s, border-color .3s, transform .3s; }
+.tab:hover { border-color: #555; transform: translateY(-2px); }
+.tab[aria-selected="true"] { background: var(--white); color: var(--black); border-color: var(--white); }
+.tab .sw { width: 14px; height: 14px; border-radius: 50%; }
+.show { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr); gap: 20px; align-items: stretch; }
+.stage { position: relative; border-radius: 26px; border: 1px solid #1f1f1f; background: radial-gradient(120% 80% at 0% 0%, rgba(208,2,27,.16), transparent 55%), #070707; padding: 34px 28px 54px; display: flex; align-items: center; justify-content: center; min-height: 640px; overflow: hidden; }
+.dev-wrap { position: relative; width: 100%; max-width: 760px; }
+.browser { border-radius: 14px; overflow: hidden; background: #151515; box-shadow: 0 40px 80px -30px rgba(208,2,27,.4), 0 0 0 1px #262626; }
+.phone { border-radius: 40px; padding: 9px; background: #141414; box-shadow: 0 40px 80px -30px rgba(0,0,0,.9), 0 0 0 1px #2b2b2b; }
+.phone .vp { border-radius: 31px; aspect-ratio: 390 / 820; }
+.dev-wrap .phone { position: absolute; right: -14px; bottom: -40px; width: 170px; border-radius: 30px; padding: 6px; }
+.dev-wrap .phone .vp { border-radius: 24px; }
+.hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font-size: 12px; color: var(--muted); border: 1px solid #262626; background: #000; padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+.hint .t { display: none; }
+@media (hover: none) { .hint .m { display: none; } .hint .t { display: inline; } }
+.ill-badge { position: absolute; top: 14px; left: 14px; z-index: 5; }
+.side { border-radius: 26px; background: var(--paper); color: var(--ink); padding: 30px; display: flex; flex-direction: column; gap: 20px; }
+.side .seg { font-size: 13px; font-weight: 800; color: var(--red); }
+.side h3 { margin: 0; font-weight: 900; font-stretch: 125%; letter-spacing: -.03em; font-size: 30px; line-height: 1.02; }
+.side p { margin: 0; color: var(--paper-muted); }
+.side h4 { margin: 0 0 10px; font-size: 12px; font-weight: 800; color: var(--paper-muted); }
+.swatches { display: flex; gap: 10px; }
+.swatches span { flex: 1; height: 54px; border-radius: 12px; position: relative; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.swatches small { position: absolute; left: 8px; bottom: 6px; font-size: 10px; font-weight: 700; }
+.typo { border: 1px solid var(--paper-line); border-radius: 14px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.typo .aa { font-size: 40px; line-height: 1; }
+.typo small { color: var(--paper-muted); font-size: 13px; text-align: right; }
+.made { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.made li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; font-size: 14.5px; }
+.made li::before { content: ""; width: 8px; height: 8px; margin-top: 7px; background: var(--red); }
+.made b { display: block; font-size: 15px; }
+.made span { color: var(--paper-muted); }
+@media (max-width: 1000px) { .show { grid-template-columns: 1fr; } .stage { min-height: 0; padding: 24px 14px 56px; } .dev-wrap .phone { display: none; } }
+
+/* rolagem ao passar o mouse */
+.vp { position: relative; overflow: hidden; cursor: pointer; background: #fff; }
+.browser .vp { aspect-ratio: 16 / 10; }
+.vp .sizer { position: relative; }
+.vp .inner { position: absolute; top: 0; left: 0; transform-origin: 0 0; transform: translateY(0) scale(var(--s, 1)); transition: transform 1s cubic-bezier(.3,.7,.3,1); }
+@media (hover: hover) { .vp:hover .inner { transform: translateY(calc(-1 * var(--d, 0px))) scale(var(--s, 1)); transition: transform var(--dur, 18s) cubic-bezier(.3,.02,.7,.98); } }
+.vp.is-scrolling .inner { transform: translateY(calc(-1 * var(--d, 0px))) scale(var(--s, 1)); transition: transform var(--dur, 18s) cubic-bezier(.3,.02,.7,.98); }
+@media (prefers-reduced-motion: reduce) { .vp { overflow-y: auto; } .vp .inner, .vp:hover .inner, .vp.is-scrolling .inner { transform: scale(var(--s, 1)); transition: none; } }
+
+/* bios */
+.bios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.bio-card { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.bio-card .phone { width: min(300px, 100%); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.bio-card:hover .phone { transform: translateY(-8px) rotate(-1deg); }
+.bio-card h3 { margin: 0; font-weight: 900; font-stretch: 125%; font-size: 20px; letter-spacing: -.02em; text-align: center; }
+.bio-card p { margin: 0; color: var(--muted); font-size: 14px; text-align: center; max-width: 280px; }
+@media (max-width: 900px) { .bios { grid-template-columns: 1fr; gap: 50px; } }
+
+/* processo */
+.paper { background: var(--paper); color: var(--ink); }
+.paper .sec-head p { color: var(--paper-muted); }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 2px solid var(--ink); counter-reset: st; }
+.step { padding: 28px 26px 0 0; counter-increment: st; }
+.step::before { content: counter(st, decimal-leading-zero); display: block; font-weight: 900; font-stretch: 125%; font-size: 64px; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--red); margin-bottom: 18px; }
+.step h3 { margin: 0 0 8px; font-weight: 900; font-stretch: 115%; font-size: 21px; letter-spacing: -.02em; }
+.step p { margin: 0; color: var(--paper-muted); font-size: 15px; }
+.progress-line { height: 3px; background: var(--red); transform-origin: left; animation: grow 5s cubic-bezier(.6,0,.2,1) infinite; margin-top: -2px; }
+@keyframes grow { 0% { transform: scaleX(0); } 70%, 100% { transform: scaleX(1); } }
+@media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; gap: 10px 24px; } }
+@media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+
+.why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--paper-line); border: 1px solid var(--paper-line); border-radius: 22px; overflow: hidden; margin-top: 64px; }
+.why div { background: #fff; padding: 28px; }
+.why b { display: block; font-weight: 900; font-stretch: 120%; font-size: 22px; letter-spacing: -.02em; margin-bottom: 6px; }
+.why span { color: var(--paper-muted); }
+@media (max-width: 800px) { .why { grid-template-columns: 1fr; } }
+
+/* quiz */
+.quiz-sec .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
+.quiz-copy h2 { font-size: clamp(38px, 5vw, 66px); }
+.quiz-copy p { color: #cfcfcf; max-width: 460px; }
+.quiz-copy ul { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px; }
+.quiz-copy li { display: flex; gap: 12px; align-items: center; color: #e5e5e5; }
+.quiz-copy li i { width: 26px; height: 26px; border-radius: 50%; background: var(--red); display: grid; place-items: center; flex: none; font-style: normal; font-size: 13px; font-weight: 900; }
+.quiz { background: var(--white); color: var(--ink); border-radius: 28px; padding: 30px; box-shadow: 0 50px 100px -40px rgba(208,2,27,.6); position: relative; overflow: hidden; }
+.q-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--paper-muted); font-weight: 700; }
+.q-prog { height: 6px; background: #eee; border-radius: 999px; margin: 12px 0 26px; overflow: hidden; }
+.q-prog i { display: block; height: 100%; width: 0; background: var(--red); border-radius: inherit; transition: width .5s cubic-bezier(.2,.8,.2,1); }
+.q-step { animation: stepIn .5s cubic-bezier(.2,.8,.2,1) both; }
+.q-step[hidden] { display: none; }
+@keyframes stepIn { from { opacity: 0; transform: translateX(26px); } }
+.q-step h3 { margin: 0 0 18px; font-weight: 900; font-stretch: 120%; letter-spacing: -.025em; font-size: 28px; line-height: 1.08; }
+.opts { display: grid; gap: 10px; }
+.opt { text-align: left; border: 1.5px solid var(--paper-line); background: #fff; border-radius: 16px; padding: 16px 18px; font-weight: 700; font-size: 16px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; transition: border-color .25s, background .25s, transform .25s; color: var(--ink); }
+.opt:hover { border-color: var(--ink); transform: translateX(4px); }
+.opt[aria-pressed="true"] { border-color: var(--red); background: var(--red-soft); }
+.opt .ck { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #ccc; flex: none; display: grid; place-items: center; transition: background .25s, border-color .25s; }
+.opt[aria-pressed="true"] .ck { background: var(--red); border-color: var(--red); }
+.opt[aria-pressed="true"] .ck::after { content: ""; width: 9px; height: 5px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translate(1px, -1px); }
+.opt.soft { border-style: dashed; color: var(--paper-muted); font-weight: 600; }
+.q-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; gap: 10px; }
+.q-back { background: none; border: 0; color: var(--paper-muted); font-weight: 700; cursor: pointer; padding: 8px 0; }
+.q-back[hidden] { visibility: hidden; display: inline; }
+.field { display: grid; gap: 6px; margin-bottom: 14px; }
+.field label { font-size: 13px; font-weight: 700; color: var(--paper-muted); }
+.field input { border: 1.5px solid var(--paper-line); border-radius: 14px; padding: 14px 16px; font-size: 16px; background: #fafafa; color: var(--ink); outline: none; transition: border-color .25s; }
+.field input:focus { border-color: var(--ink); background: #fff; }
+.field input[aria-invalid="true"] { border-color: var(--red); }
+.consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--paper-muted); margin: 6px 0 4px; }
+.consent input { accent-color: var(--red); width: 18px; height: 18px; margin-top: 2px; flex: none; }
+.err { color: var(--red); font-size: 13px; font-weight: 700; min-height: 18px; }
+.done { text-align: center; padding: 20px 6px 10px; }
+.done .big { width: 84px; height: 84px; border-radius: 50%; background: var(--red); display: grid; place-items: center; margin: 0 auto 22px; animation: pop .6s cubic-bezier(.2,.9,.3,1.4) both; }
+@keyframes pop { from { transform: scale(0); } }
+.done h3 { font-size: 30px; }
+.done p { color: var(--paper-muted); max-width: 420px; margin: 0 auto; }
+@media (max-width: 900px) { .quiz-sec .wrap { grid-template-columns: 1fr; gap: 30px; } }
+@media (max-width: 520px) { .quiz { padding: 22px 18px; border-radius: 22px; } .q-step h3 { font-size: 24px; } }
+
+footer { border-top: 1px solid #161616; padding-block: 40px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+
+.reveal { transform: translateY(26px); transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+.reveal.in { transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { transform: none; } * { animation-duration: .001s !important; animation-iteration-count: 1 !important; } }
+
+/* =================================================================
+   MODELOS DE SITE (identidade própria de cada corretor fictício)
+   ================================================================= */
+.ms { --bg: #fff; --ink: #111; --soft: #f3f3f3; --acc: #000; --acc-ink: #fff; --mut: #666; --line: #e5e5e5; --fd: Georgia, serif; --fb: "Inter", Arial, sans-serif;
+  container: ms / inline-size; position: relative; background: var(--bg); color: var(--ink); font-family: var(--fb); font-size: 16px; line-height: 1.55; overflow: hidden; }
+.ms * { box-sizing: border-box; }
+.ms img { max-width: none; }
+.ms .D { font-family: var(--fd); }
+.ms-nav { position: absolute; z-index: 5; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 22px 52px; }
+.ms-brand { display: flex; align-items: center; gap: 12px; }
+.ms-mono { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-family: var(--fd); font-weight: 700; font-size: 18px; background: var(--acc); color: var(--acc-ink); }
+.ms-name { font-family: var(--fd); font-size: 21px; line-height: 1; font-weight: 700; }
+.ms-name small { display: block; font-family: var(--fb); font-size: 11.5px; font-weight: 500; opacity: .75; margin-top: 5px; letter-spacing: .02em; }
+.ms-links { display: flex; gap: 26px; font-size: 14.5px; font-weight: 500; opacity: .9; }
+.ms-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--acc); color: var(--acc-ink); font-weight: 700; font-size: 14.5px; padding: 11px 20px; border-radius: 999px; position: relative; overflow: hidden; }
+.ms-cta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%); transform: translateX(-130%); animation: shine 3.4s ease-in-out infinite; }
+.ms-intro { position: absolute; inset: 0 0 auto 0; height: var(--vph, 800px); z-index: 30; display: none; place-items: center; background: var(--acc-dark, #111); }
+.play .ms-intro { display: grid; animation: introUp .8s cubic-bezier(.76,0,.24,1) 1.7s forwards; }
+@keyframes introUp { to { transform: translateY(-101%); } }
+.ms-intro .ms-mono { width: 120px; height: 120px; font-size: 44px; }
+.play .ms-intro .ms-mono { animation: monoIn .9s cubic-bezier(.2,.9,.25,1.15) both; }
+@keyframes monoIn { from { transform: scale(.2) rotate(-30deg); opacity: 0; } }
+.ms-intro .ms-name { color: #fff; font-size: 34px; margin-top: 18px; text-align: center; }
+.play .ms-intro .ms-name { animation: fadeIn .6s ease .55s both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } }
+
+/* hero: variações */
+.ms-hero { position: relative; min-height: 760px; display: flex; flex-direction: column; }
+.ms-hero.full { color: #fff; }
+.ms-hero.full > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: kb 20s ease-in-out infinite alternate; }
+@keyframes kb { from { transform: scale(1.1); } to { transform: scale(1); } }
+.ms-hero.full::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.05) 35%, rgba(0,0,0,.25) 60%, rgba(0,0,0,.85)); }
+.ms-hero .body { position: relative; z-index: 2; margin-top: auto; padding: 0 52px 56px; }
+.ms-hero h1 { font-family: var(--fd); font-weight: 600; font-size: 92px; line-height: .95; letter-spacing: -.02em; margin: 14px 0 18px; max-width: 900px; }
+.ms-hero .sub { font-size: 19px; max-width: 560px; opacity: .9; margin: 0; }
+.ms-search { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 6px; margin-top: 30px; background: rgba(255,255,255,.95); color: #111; padding: 8px; border-radius: 16px; max-width: 860px; }
+.ms-search div { padding: 8px 14px; border-right: 1px solid #e6e6e6; }
+.ms-search div:nth-child(3) { border: 0; }
+.ms-search small { display: block; font-size: 11px; font-weight: 700; color: var(--acc-text, var(--acc)); }
+.ms-search b { font-weight: 600; font-size: 15px; }
+.ms-search .go { background: var(--acc); color: var(--acc-ink); border-radius: 11px; display: grid; place-items: center; padding: 0 24px; font-weight: 700; }
+.ms-hero.split h1 { font-size: 70px; }
+.ms-hero.stack h1 { font-size: 76px; }
+.ms-hero.split { display: grid; grid-template-columns: 1.05fr 1fr; background: var(--acc-dark); color: #fff; min-height: 820px; }
+.ms-hero.split .body { margin: auto 0 0; padding: 150px 52px 64px; }
+.ms-hero.split .pic { position: relative; margin: 110px 30px 30px 0; border-radius: 28px; overflow: hidden; }
+.ms-hero.split .pic img { width: 100%; height: 100%; object-fit: cover; }
+.ms-hero.split .pic .badge { position: absolute; left: 18px; bottom: 18px; background: #fff; color: #111; border-radius: 16px; padding: 14px 16px; min-width: 230px; }
+.ms-hero.split .pic .badge small { display: block; font-size: 12px; color: #666; }
+.ms-hero.split .pic .badge b { font-size: 17px; }
+.obra { height: 8px; background: #e9eef4; border-radius: 99px; margin-top: 8px; overflow: hidden; }
+.obra i { display: block; height: 100%; width: 72%; background: var(--acc); border-radius: inherit; animation: obra 3s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes obra { from { width: 0; } }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+.chips span { border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; }
+.chips span:first-child { background: var(--acc); border-color: var(--acc); color: var(--acc-ink); }
+.ms-hero.stack { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 130px 52px 60px; align-items: center; min-height: 0; }
+.ms-hero.stack .body { padding: 0; margin: 0; }
+.ms-hero.stack .pic { border-radius: 32px; overflow: hidden; height: 560px; position: relative; }
+.ms-hero.stack .pic img { width: 100%; height: 100%; object-fit: cover; }
+.sim { background: #fff; color: #111; border-radius: 22px; padding: 22px; margin-top: 26px; box-shadow: 0 20px 50px -25px rgba(0,0,0,.35); max-width: 520px; }
+.sim h3 { margin: 0 0 12px; font-family: var(--fd); font-size: 22px; }
+.sim .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.sim .in { border: 1.5px solid #eee; border-radius: 12px; padding: 9px 12px; }
+.sim .in small { display: block; font-size: 11px; color: #777; }
+.sim .in b { font-size: 15px; }
+.sim .ms-cta { width: 100%; justify-content: center; padding: 14px; }
+
+.ms-sec { padding: 80px 52px; }
+.ms-sec h2 { font-family: var(--fd); font-weight: 600; font-size: 56px; line-height: 1; margin: 0 0 12px; letter-spacing: -.02em; }
+.ms-sec .lede { color: var(--mut); max-width: 520px; margin: 0 0 34px; }
+.ms-label { font-size: 13px; font-weight: 700; color: var(--acc-text, var(--acc)); margin-bottom: 10px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card { border-radius: 22px; overflow: hidden; background: var(--soft); }
+.card .ph { height: 300px; position: relative; overflow: hidden; }
+.card .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.card:hover .ph img { transform: scale(1.06); }
+.card .pill { position: absolute; left: 14px; top: 14px; background: var(--acc); color: var(--acc-ink); font-weight: 700; font-size: 12.5px; padding: 6px 12px; border-radius: 999px; }
+.card .cb { padding: 18px 20px 22px; }
+.card h3 { margin: 0 0 4px; font-family: var(--fd); font-size: 24px; line-height: 1.1; }
+.card .meta { font-size: 14px; color: var(--mut); }
+.card .price { margin-top: 10px; font-weight: 700; }
+.about { display: grid; grid-template-columns: 380px 1fr; gap: 50px; align-items: center; }
+.about .pic { height: 480px; border-radius: 26px; overflow: hidden; }
+.about .pic img { width: 100%; height: 100%; object-fit: cover; }
+.about blockquote { margin: 18px 0 0; font-family: var(--fd); font-size: 32px; line-height: 1.2; }
+.about .creds { display: flex; gap: 30px; margin-top: 26px; flex-wrap: wrap; }
+.about .creds b { display: block; font-family: var(--fd); font-size: 34px; color: var(--acc-text, var(--acc)); line-height: 1; }
+.about .creds span { font-size: 13.5px; color: var(--mut); }
+.band { margin: 0 24px; border-radius: 30px; padding: 64px 52px; background: var(--acc); color: var(--acc-ink); display: flex; justify-content: space-between; align-items: end; gap: 30px; }
+.band h2 { font-family: var(--fd); font-size: 54px; line-height: 1; margin: 0; max-width: 700px; }
+.band .ms-cta { background: var(--acc-ink); color: var(--acc); }
+.ms-foot { padding: 40px 52px; display: flex; justify-content: space-between; gap: 20px; font-size: 13.5px; color: var(--mut); border-top: 1px solid var(--line); margin-top: 60px; flex-wrap: wrap; }
+@container ms (max-width: 600px) {
+  .ms-nav { padding: 16px 18px; }
+  .ms-links, .ms-nav .ms-cta { display: none; }
+  .ms-name { font-size: 17px; }
+  .ms-hero { min-height: 760px; }
+  .ms-hero .body { padding: 0 20px 34px; }
+  .ms-hero h1, .ms-hero.split h1, .ms-hero.stack h1 { font-size: 44px; }
+  .ms-hero .sub { font-size: 16px; }
+  .ms-search { grid-template-columns: 1fr 1fr; }
+  .ms-search div { border: 0; }
+  .ms-search .go { grid-column: 1 / -1; padding: 12px; }
+  .ms-hero.split { grid-template-columns: 1fr; min-height: 0; }
+  .ms-hero.split .body { padding: 110px 20px 24px; }
+  .ms-hero.split .pic { margin: 0 14px 20px; height: 380px; }
+  .ms-hero.stack { grid-template-columns: 1fr; padding: 100px 20px 30px; gap: 24px; }
+  .ms-hero.stack .pic { height: 320px; }
+  .ms-sec { padding: 54px 20px; }
+  .ms-sec h2 { font-size: 38px; }
+  .cards { grid-template-columns: 1fr; }
+  .card .ph { height: 240px; }
+  .about { grid-template-columns: 1fr; gap: 24px; }
+  .about .pic { height: 380px; }
+  .about blockquote { font-size: 24px; }
+  .band { margin: 0 12px; padding: 40px 22px; flex-direction: column; align-items: start; }
+  .band h2 { font-size: 36px; }
+  .ms-foot { padding: 30px 20px 40px; }
+}
+
+/* modelos de link na bio */
+.mb { width: 390px; min-height: 900px; background: var(--bg); color: var(--ink); font-family: var(--fb); padding-bottom: 30px; position: relative; overflow: hidden; }
+.mb .cover { height: 300px; position: relative; }
+.mb .cover img { width: 100%; height: 100%; object-fit: cover; }
+.mb .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05), var(--bg)); }
+.mb .id { position: relative; z-index: 2; margin-top: -90px; text-align: center; padding: 0 20px; }
+.mb .av { width: 118px; height: 118px; border-radius: 50%; overflow: hidden; margin: 0 auto; box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px var(--acc); }
+.mb .av img { width: 100%; height: 100%; object-fit: cover; }
+.mb h3 { font-family: var(--fd); font-size: 30px; margin: 16px 0 4px; line-height: 1; }
+.mb .tg { font-size: 14px; color: var(--mut); }
+.mb .stats { display: flex; justify-content: center; gap: 22px; margin: 16px 0 6px; }
+.mb .stats b { display: block; font-family: var(--fd); font-size: 22px; color: var(--acc-text, var(--acc)); }
+.mb .stats span { font-size: 11.5px; color: var(--mut); }
+.mb .lks { display: grid; gap: 10px; padding: 18px 18px 0; }
+.mb .lk { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; background: var(--soft); font-weight: 700; font-size: 15px; position: relative; overflow: hidden; }
+.mb .lk small { display: block; font-weight: 500; font-size: 12.5px; color: var(--mut); }
+.mb .lk .go { margin-left: auto; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-size: 14px; flex: none; }
+.mb .lk.main { background: var(--acc); color: var(--acc-ink); }
+.mb .lk.main small { color: inherit; opacity: .8; }
+.mb .lk.main .go { background: var(--acc-ink); color: var(--acc); }
+.mb .lk.main::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%); transform: translateX(-130%); animation: shine 3.2s ease-in-out infinite; }
+.mb .strip { display: flex; gap: 10px; width: max-content; padding: 18px 18px 0; animation: marq 22s linear infinite; }
+.mb .strip img { width: 150px; height: 190px; object-fit: cover; border-radius: 18px; }
+.mb .ft { text-align: center; font-size: 12px; color: var(--mut); margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ac-mark" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="16" fill="#D0021B"/>
+    <path d="M14 38 L32 20 L50 38" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect class="cursor" x="35" y="44" width="15" height="6" rx="2" fill="#fff"/>
+    <rect x="14" y="44" width="15" height="6" rx="2" fill="#fff" opacity=".35"/>
+  </symbol>
+  <symbol id="arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="ArtCode, início"><svg><use href="#ac-mark"/></svg><span class="wm">ART<b>CODE</b></span></a>
+    <nav class="nav-links" aria-label="Seções"><a href="#modelos">Modelos</a><a href="#bio">Link na bio</a><a href="#como">Como criamos</a><a href="#quiz">Quero o meu</a></nav>
+    <a class="btn btn-red btn-sm" href="#quiz"><span>Quero meu site</span><span class="arr"><svg width="14" height="14"><use href="#arr"/></svg></span></a>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Sites para corretores de imóveis</span>
+        <h1 class="disp"><span class="ln"><span>Seu Instagram atrai.</span></span><span class="ln"><span>Seu site convence.</span></span></h1>
+        <p class="lead">Criamos o site, o link na bio e o perfil no Google do corretor que já tem audiência, com os vídeos, os imóveis e a identidade de cada um. Nenhum modelo pronto: cada projeto é desenhado para quem vai usar.</p>
+        <div class="hero-btns">
+          <a class="btn btn-red" href="#quiz"><span>Quero um site assim</span><span class="arr"><svg width="16" height="16"><use href="#arr"/></svg></span></a>
+          <a class="btn btn-ghost" href="#modelos"><span>Ver modelos</span></a>
+        </div>
+        <div class="hero-proof">
+          <div><b>Identidade própria</b>Cores, fontes e logo pensados para cada corretor</div>
+          <div><b>Seus vídeos e imóveis</b>O conteúdo do seu Instagram vira o site</div>
+          <div><b>Contato pronto</b>Simulação que chega direto no seu WhatsApp</div>
+        </div>
+      </div>
+      <div class="hero-stage" aria-hidden="true">
+        <div class="hs-browser"><div class="bar"><i></i><i></i><i></i><div class="url">helenaduarte.com.br</div></div><div class="vp" data-base="1280" data-model="0" data-kind="site"><div class="sizer"><div class="inner"></div></div></div></div>
+        <div class="hs-phone"><div class="vp" data-base="390" data-model="1" data-kind="bio" style="border-radius:26px;aspect-ratio:390/820"><div class="sizer"><div class="inner"></div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marq" aria-hidden="true"><div class="marq-t">
+    <span>Site oficial <i></i> Link na bio <i></i> <em>Perfil no Google</em> <i></i> Simulação no WhatsApp <i></i> Identidade própria <i></i> <em>Seus vídeos</em> <i></i></span>
+    <span>Site oficial <i></i> Link na bio <i></i> <em>Perfil no Google</em> <i></i> Simulação no WhatsApp <i></i> Identidade própria <i></i> <em>Seus vídeos</em> <i></i></span>
+  </div></div>
+
+  <section class="sec" id="modelos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="kick">Modelos</div><h2 class="disp">Três corretores, três sites diferentes.</h2></div>
+        <p>Cada modelo mostra como pensamos a identidade a partir do nicho do corretor. <span class="tag-ill">Modelos ilustrativos · corretores fictícios</span></p>
+      </div>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="show reveal">
+        <div class="stage">
+          <span class="ill-badge tag-ill">Modelo ilustrativo</span>
+          <div class="dev-wrap">
+            <div class="browser"><div class="bar"><i></i><i></i><i></i><div class="url" id="showUrl">helenaduarte.com.br</div></div><div class="vp" id="showSite" data-base="1280" data-kind="site"><div class="sizer"><div class="inner"></div></div></div></div>
+            <div class="phone"><div class="vp" id="showMobile" data-base="390" data-kind="site"><div class="sizer"><div class="inner"></div></div></div></div>
+          </div>
+          <div class="hint"><span class="m">Passe o mouse sobre a tela para rolar</span><span class="t">Toque na tela para rolar</span></div>
+        </div>
+        <aside class="side" id="side" aria-live="polite"></aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="bio" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="kick">Link na bio</div><h2 class="disp">O primeiro clique de quem vem do Instagram.</h2></div>
+        <p>Com a mesma identidade do site, cada link na bio leva o cliente para a conversa certa. <span class="tag-ill">Modelos ilustrativos</span></p>
+      </div>
+      <div class="bios" id="bios"></div>
+    </div>
+  </section>
+
+  <section class="sec paper" id="como">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="kick">Como criamos o seu</div><h2 class="disp">Do seu Instagram ao seu site.</h2></div>
+        <p>Cada projeto começa pelo que você já tem: seus vídeos, seus imóveis e as famílias que você atendeu.</p>
+      </div>
+      <div class="progress-line"></div>
+      <div class="steps">
+        <div class="step reveal"><h3>Análise do seu perfil</h3><p>Lemos suas publicações para entender seu público, sua região e o que mais gera contato.</p></div>
+        <div class="step reveal"><h3>Identidade própria</h3><p>Paleta, fontes e estilo a partir do seu logo e do seu nicho. Nada de modelo pronto.</p></div>
+        <div class="step reveal"><h3>Site, bio e Google</h3><p>As três peças com a mesma marca, seus vídeos reais e a simulação ligada ao WhatsApp.</p></div>
+        <div class="step reveal"><h3>Prévia e ajustes</h3><p>Você vê tudo funcionando antes de publicar e ajustamos o que for preciso.</p></div>
+      </div>
+      <div class="why reveal">
+        <div><b>Feito para o celular</b><span>É de lá que vem quase todo cliente do Instagram.</span></div>
+        <div><b>Contato que chega pronto</b><span>Renda, FGTS e região já na primeira mensagem.</span></div>
+        <div><b>Uma venda paga o projeto</b><span>A conta é simples quando você vende imóvel.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec quiz-sec" id="quiz">
+    <div class="wrap">
+      <div class="quiz-copy reveal">
+        <div class="kick">Quero o meu</div>
+        <h2 class="disp">Responda em 30 segundos.</h2>
+        <p>Quatro perguntas rápidas para entendermos o seu momento. Com elas, nosso time já chega com ideias para o seu projeto.</p>
+        <ul>
+          <li><i>1</i>Sem compromisso</li>
+          <li><i>2</i>Seus dados ficam só com a ArtCode</li>
+          <li><i>3</i>Nosso time entra em contato com você</li>
+        </ul>
+      </div>
+      <form class="quiz reveal" id="quiz-form" novalidate>
+        <div class="q-top"><span id="q-count">Pergunta 1 de 5</span><span>ArtCode</span></div>
+        <div class="q-prog"><i id="q-bar"></i></div>
+
+        <div class="q-step" data-q="seguidores">
+          <h3>Quantos seguidores você tem no Instagram?</h3>
+          <div class="opts">
+            <button type="button" class="opt" data-v="ate-2mil">Até 2 mil<span class="ck"></span></button>
+            <button type="button" class="opt" data-v="2-10mil">De 2 mil a 10 mil<span class="ck"></span></button>
+            <button type="button" class="opt" data-v="10-30mil">De 10 mil a 30 mil<span class="ck"></span></button>
+            <button type="button" class="opt" data-v="30mil+">Mais de 30 mil<span class="ck"></span></button>
+          </div>
+        </div>
+        <div class="q-step" data-q="google" hidden>
+          <h3>Quem te pesquisa no Google hoje encontra o quê?</h3>
+          <div class="opts">
+            <button type="button" class="opt" data-v="nada">Nada sobre mim<span class="ck"></span></button>
+            <button type="button" class="opt" data-v="so-instagram">Só o meu Instagram<span class="ck"></span></button>
+            <button type="button" class="opt" data-v="linktree">Um Linktree ou Beacons<span class="ck"></span></button>
+            <button type="button" class="opt" data-v="ja-tenho-site">Já tenho um site<span class="ck"></span></button>
+          </div>
+        </div>
+        <div class="q-step" data-q="tipo" hidden>
+          <h3>Que tipo de imóvel você mais vende?</h3>
+          <div class="opts">
+            <button type="button" class="opt" data-v="economico">Econômico / Minha Casa Minha Vida<span class="ck"></span></button>
+            <button type="button" class="opt" data-v="medio">Médio padrão<span class="ck"></span></button>
+            <button type="button" class="opt" data-v="alto">Alto padrão<span class="ck"></span></button>
+            <button type="button" class="opt soft" data-v="nao-informou">Prefiro não dizer<span class="ck"></span></button>
+          </div>
+        </div>
+        <div class="q-step" data-q="desafio" hidden>
+          <h3>Qual é o seu maior desafio hoje?</h3>
+          <div class="opts">
+            <button type="button" class="opt" data-v="gerar-contatos">Gerar mais contatos<span class="ck"></span></button>
+            <button type="button" class="opt" data-v="converter">Transformar contatos em visitas<span class="ck"></span></button>
+            <button type="button" class="opt" data-v="confianca">Passar mais confiança<span class="ck"></span></button>
+            <button type="button" class="opt soft" data-v="nao-informou">Prefiro não dizer<span class="ck"></span></button>
+          </div>
+        </div>
+        <div class="q-step" data-q="contato" hidden>
+          <h3>Para onde o nosso time te chama?</h3>
+          <div class="field"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" placeholder="Como você prefere ser chamado"></div>
+          <div class="field"><label for="f-whats">WhatsApp</label><input id="f-whats" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="(85) 9 9999-9999"></div>
+          <div class="field"><label for="f-insta">@ do Instagram</label><input id="f-insta" name="instagram" placeholder="@seuperfil" autocapitalize="off"></div>
+          <label class="consent" for="f-ok"><input type="checkbox" id="f-ok"> Autorizo a ArtCode a entrar em contato comigo pelo WhatsApp sobre este projeto.</label>
+          <div class="err" id="f-err" role="alert"></div>
+          <button type="submit" class="btn btn-red" style="width:100%;justify-content:space-between;margin-top:6px" id="f-send"><span>Enviar respostas</span><span class="arr"><svg width="16" height="16"><use href="#arr"/></svg></span></button>
+        </div>
+        <div class="q-step done" data-q="fim" hidden>
+          <div class="big"><svg width="38" height="38" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3 class="disp">Recebemos suas respostas.</h3>
+          <p>Nosso time vai entrar em contato com você pelo WhatsApp em breve. Enquanto isso, fique de olho nas mensagens.</p>
+        </div>
+
+        <div class="q-nav" id="q-nav"><button type="button" class="q-back" id="q-back" hidden>← Voltar</button><span style="font-size:12px;color:var(--paper-muted)">Toque em uma opção para continuar</span></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#topo"><svg><use href="#ac-mark"/></svg><span class="wm">ART<b>CODE</b></span></a>
+    <span>Sites, link na bio e perfil no Google para corretores de imóveis.</span>
+    <span>Os modelos desta página são ilustrativos, com corretores fictícios.</span>
+  </div>
+</footer>
+
+<script>
+/* ===== EDITE AQUI ===== */
+const CONFIG = {
+  // Endereço que recebe as respostas do formulário (ex.: Formspree: https://formspree.io/f/xxxxxxx).
+  formEndpoint: ""
+};
+/* ====================== */
+
+const MODELS = [
+  {
+    id: "helena", seg: "Alto padrão · Porto das Dunas e Eusébio", name: "Helena Duarte", short: "Imóveis de alto padrão", mono: "HD", url: "helenaduarte.com.br",
+    vars: { "--bg": "#F4EFE7", "--ink": "#17130F", "--soft": "#EAE2D5", "--acc": "#17130F", "--acc-ink": "#F4EFE7", "--acc-dark": "#17130F", "--acc-text": "#9A7A45", "--mut": "#6B6155", "--line": "#DDD3C4", "--fd": "'Cormorant Garamond', Georgia, serif", "--fb": "'Inter', Arial, sans-serif" },
+    swatches: [["#17130F", "Carvão"], ["#F4EFE7", "Marfim"], ["#C8A46A", "Champanhe"], ["#9A7A45", "Bronze"]],
+    font: ["Cormorant Garamond", "Serifada clássica, transmite exclusividade"],
+    made: [["Imagem em tela cheia", "A casa é a protagonista, sem poluição visual"], ["Busca por bairro e faixa", "Para quem já sabe o que procura"], ["Preço sob consulta", "Comum no alto padrão; gera a conversa"]],
+    hero: "full", heroImg: "img/m1-hero.jpg", kicker: "Porto das Dunas · Eusébio · Aquiraz",
+    title: "Casas que dispensam apresentação.", sub: "Curadoria de imóveis de alto padrão no litoral leste, com atendimento reservado do primeiro contato à escritura.",
+    cards: [["img/m1-sala.jpg", "Casa Dunas", "Porto das Dunas · 4 suítes · 420 m²", "Sob consulta", "Vista mar"], ["img/m1-piscina.jpg", "Residência Alphaville", "Eusébio · 5 suítes · 610 m²", "Sob consulta", "Exclusivo"], ["img/m1-hero.jpg", "Villa Prainha", "Aquiraz · 4 suítes · 380 m²", "Sob consulta", "Pé na areia"]],
+    secTitle: "Coleção", secLede: "Imóveis selecionados pessoalmente, com visitas agendadas e discretas.",
+    portrait: "img/m1-helena.jpg", quote: "“Não vendo metros quadrados. Encontro o lugar onde a sua família vai viver os melhores anos.”",
+    creds: [["15", "anos no alto padrão"], ["120+", "imóveis vendidos"]], band: "Agende uma visita reservada.", cta: "Falar com a Helena",
+    bio: { cover: "img/m1-hero.jpg", tg: "Imóveis de alto padrão no litoral leste", stats: [["15", "anos"], ["120+", "vendidos"], ["4.9", "avaliação"]], links: [["Agendar visita reservada", "Atendimento pelo WhatsApp"], ["Coleção de imóveis", "Casas e lotes selecionados"], ["Vender meu imóvel", "Avaliação confidencial"], ["Instagram", "@helenaduarte.imoveis"]], strip: ["img/m1-sala.jpg", "img/m1-piscina.jpg", "img/m1-hero.jpg"] }
+  },
+  {
+    id: "bruno", seg: "Lançamentos · Fortaleza", name: "Bruno Matos", short: "Lançamentos e apartamentos", mono: "BM", url: "brunomatosimoveis.com.br",
+    vars: { "--bg": "#FFFFFF", "--ink": "#0A1A2F", "--soft": "#EEF4F9", "--acc": "#1A9BD7", "--acc-ink": "#FFFFFF", "--acc-dark": "#0A1A2F", "--acc-text": "#1580B3", "--mut": "#5B6B7E", "--line": "#E1E8EF", "--fd": "'Sora', Arial, sans-serif", "--fb": "'Inter', Arial, sans-serif" },
+    swatches: [["#0A1A2F", "Azul noite"], ["#1A9BD7", "Azul céu"], ["#EEF4F9", "Névoa"], ["#FFFFFF", "Branco"]],
+    font: ["Sora", "Geométrica e moderna, conversa com construção nova"],
+    made: [["Status de obra em destaque", "Barra de progresso de cada lançamento"], ["Tabela de entrada", "O que o comprador de planta mais pergunta"], ["Comparação de plantas", "Metragem e quartos lado a lado"]],
+    hero: "split", heroImg: "img/m2-torre.jpg", kicker: "Lançamentos em Fortaleza",
+    title: "Seu apartamento na planta, com quem acompanha a obra.", sub: "Lançamentos na Aldeota, Meireles e Cocó, com tabela de entrada, visita ao decorado e acompanhamento até a entrega.",
+    chips: ["3 lançamentos ativos", "Entrada facilitada", "Visita ao decorado"], badge: ["Residencial Mirante · Aldeota", "Obra 72% concluída"],
+    cards: [["img/m2-apto.jpg", "Mirante Aldeota", "2 e 3 quartos · 68 a 92 m²", "Entrega 2027", "Obra 72%"], ["img/m2-varanda.jpg", "Brisa Meireles", "2 quartos · varanda gourmet · 74 m²", "Entrega 2028", "Lançamento"], ["img/m2-aereo.jpg", "Parque Cocó", "3 quartos · lazer completo · 98 m²", "Entrega 2026", "Últimas unidades"]],
+    secTitle: "Lançamentos", secLede: "Plantas, status da obra e condições atualizadas de cada empreendimento.",
+    portrait: "img/m2-bruno.jpg", quote: "“Comprar na planta é escolher o futuro. Eu acompanho cada etapa da obra com você.”",
+    creds: [["8", "anos em lançamentos"], ["300+", "unidades vendidas"]], band: "Receba a tabela de lançamentos.", cta: "Quero a tabela",
+    bio: { cover: "img/m2-torre.jpg", tg: "Lançamentos e apartamentos em Fortaleza", stats: [["3", "lançamentos"], ["300+", "vendidas"], ["8", "anos"]], links: [["Receber tabela de lançamentos", "Valores e entrada atualizados"], ["Agendar visita ao decorado", "Aldeota · Meireles · Cocó"], ["Simular financiamento", "Resposta pelo WhatsApp"], ["Instagram", "@brunomatos.lancamentos"]], strip: ["img/m2-apto.jpg", "img/m2-varanda.jpg", "img/m2-aereo.jpg"] }
+  },
+  {
+    id: "carla", seg: "Primeiro imóvel · Maracanaú e Caucaia", name: "Carla Nogueira", short: "Seu primeiro imóvel", mono: "CN", url: "carlanogueira.com.br",
+    vars: { "--bg": "#FBF8F1", "--ink": "#12332F", "--soft": "#F1EBDD", "--acc": "#0F5C55", "--acc-ink": "#FFFFFF", "--acc-dark": "#0F3F3A", "--acc-text": "#0F5C55", "--mut": "#5D6B66", "--line": "#E6DECB", "--fd": "'Outfit', Arial, sans-serif", "--fb": "'Inter', Arial, sans-serif" },
+    swatches: [["#0F5C55", "Verde-mar"], ["#F2B636", "Sol"], ["#FBF8F1", "Areia"], ["#12332F", "Floresta"]],
+    font: ["Outfit", "Redonda e acolhedora, para quem compra pela primeira vez"],
+    made: [["Simulador na primeira tela", "Renda, FGTS e cidade em três respostas"], ["Linguagem sem juridiquês", "Explica entrada, FGTS e aprovação"], ["Histórias de entrega", "Famílias que saíram do aluguel"]],
+    hero: "stack", heroImg: "img/m3-casa.jpg", kicker: "Minha Casa Minha Vida · Maracanaú e Caucaia",
+    title: "Sair do aluguel cabe no seu bolso.", sub: "Eu te ajudo a descobrir quanto você pode financiar, usar o FGTS e escolher a casa certa para a sua família.",
+    cards: [["img/m3-casa.jpg", "Casa Jardim Bandeirantes", "Maracanaú · 2 quartos · quintal", "A partir de R$ 189 mil", "Entrada facilitada"], ["img/m3-moderna.jpg", "Residencial Caucaia", "Caucaia · 2 quartos · 1 suíte", "A partir de R$ 215 mil", "Use seu FGTS"], ["img/m3-chaves.jpg", "Condomínio Pajuçara", "Maracanaú · 3 quartos", "A partir de R$ 239 mil", "Pronta para morar"]],
+    secTitle: "Casas para começar", secLede: "Imóveis dentro do programa, com simulação antes da visita.",
+    portrait: "img/m3-carla.jpg", quote: "“Toda família merece a chave da própria casa. Meu trabalho é mostrar o caminho, passo a passo.”",
+    creds: [["400+", "famílias atendidas"], ["6", "anos com MCMV"]], band: "Descubra quanto você pode financiar.", cta: "Fazer simulação",
+    bio: { cover: "img/m3-chaves.jpg", tg: "Primeiro imóvel e Minha Casa Minha Vida", stats: [["400+", "famílias"], ["6", "anos"], ["FGTS", "na entrada"]], links: [["Simular meu financiamento", "Resposta pelo WhatsApp"], ["Casas disponíveis", "Maracanaú e Caucaia"], ["Como usar o FGTS", "Guia rápido"], ["Instagram", "@carlanogueira.imoveis"]], strip: ["img/m3-casa.jpg", "img/m3-moderna.jpg", "img/m3-chaves.jpg"] }
+  }
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const lum = h => { const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; };
+const styleVars = m => Object.entries(m.vars).map(([k, v]) => `${k}:${v}`).join(";");
+
+function siteHTML(m) {
+  let hero = "";
+  if (m.hero === "full") hero = `<header class="ms-hero full"><img src="${m.heroImg}" alt=""><div class="body"><div class="ms-label" style="color:#E7CFA0">${esc(m.kicker)}</div><h1>${esc(m.title)}</h1><p class="sub">${esc(m.sub)}</p><div class="ms-search"><div><small>Bairro</small><b>Porto das Dunas</b></div><div><small>Tipo</small><b>Casa em condomínio</b></div><div><small>Faixa</small><b>Acima de R$ 2 mi</b></div><span class="go">Buscar imóveis</span></div></div></header>`;
+  else if (m.hero === "split") hero = `<header class="ms-hero split"><div class="body"><div class="ms-label" style="color:#7FD0F5">${esc(m.kicker)}</div><h1>${esc(m.title)}</h1><p class="sub">${esc(m.sub)}</p><div class="chips">${m.chips.map(c => `<span>${esc(c)}</span>`).join("")}</div></div><div class="pic"><img src="${m.heroImg}" alt=""><div class="badge"><small>${esc(m.badge[0])}</small><b>${esc(m.badge[1])}</b><div class="obra"><i></i></div></div></div></header>`;
+  else hero = `<header class="ms-hero stack"><div class="body"><div class="ms-label">${esc(m.kicker)}</div><h1>${esc(m.title)}</h1><p class="sub" style="color:var(--mut)">${esc(m.sub)}</p><div class="sim"><h3>Quanto você pode financiar?</h3><div class="row"><div class="in"><small>Renda da família</small><b>R$ 3.200</b></div><div class="in"><small>Tem FGTS?</small><b>Sim</b></div></div><div class="in" style="margin-bottom:8px"><small>Cidade</small><b>Maracanaú</b></div><span class="ms-cta">Receber simulação no WhatsApp</span></div></div><div class="pic"><img src="${m.heroImg}" alt=""></div></header>`;
+  const navColor = m.hero === "stack" ? "" : "color:#fff";
+  return `<div class="ms" style="${styleVars(m)}">
+    <div class="ms-intro"><div style="text-align:center"><div class="ms-mono" style="margin:0 auto;background:var(--acc-ink);color:var(--acc-dark)">${esc(m.mono)}</div><div class="ms-name">${esc(m.name)}</div></div></div>
+    <nav class="ms-nav" style="${navColor}"><div class="ms-brand"><span class="ms-mono">${esc(m.mono)}</span><div class="ms-name">${esc(m.name)}<small>${esc(m.short)}</small></div></div><div class="ms-links"><span>Imóveis</span><span>Sobre</span><span>Depoimentos</span><span>Contato</span></div><span class="ms-cta">${esc(m.cta)}</span></nav>
+    ${hero}
+    <section class="ms-sec"><div class="ms-label">${esc(m.secTitle)}</div><h2>${esc(m.secTitle === "Coleção" ? "Imóveis em destaque" : m.secTitle)}</h2><p class="lede">${esc(m.secLede)}</p>
+      <div class="cards">${m.cards.map(c => `<article class="card"><div class="ph"><img src="${c[0]}" alt=""><span class="pill">${esc(c[4])}</span></div><div class="cb"><h3>${esc(c[1])}</h3><div class="meta">${esc(c[2])}</div><div class="price">${esc(c[3])}</div></div></article>`).join("")}</div></section>
+    <section class="ms-sec" style="padding-top:20px"><div class="about"><div class="pic"><img src="${m.portrait}" alt=""></div><div><div class="ms-label">Quem vai te atender</div><h2>${esc(m.name)}</h2><blockquote>${esc(m.quote)}</blockquote><div class="creds">${m.creds.map(c => `<div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join("")}<div><b style="font-size:20px;padding-top:10px">CRECI 00000</b><span>registro (modelo)</span></div></div></div></div></section>
+    <div class="band"><h2>${esc(m.band)}</h2><span class="ms-cta">${esc(m.cta)} →</span></div>
+    <footer class="ms-foot"><span>${esc(m.name)} · ${esc(m.short)}</span><span>${esc(m.url)}</span><span>Modelo ilustrativo · ArtCode</span></footer>
+  </div>`;
+}
+
+function bioHTML(m) {
+  const b = m.bio;
+  return `<div class="mb" style="${styleVars(m)}">
+    <div class="cover"><img src="${b.cover}" alt=""></div>
+    <div class="id"><div class="av"><img src="${m.portrait}" alt=""></div><h3>${esc(m.name)}</h3><div class="tg">${esc(b.tg)}</div>
+      <div class="stats">${b.stats.map(s => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("")}</div></div>
+    <div class="lks">${b.links.map((l, i) => `<div class="lk${i === 0 ? " main" : ""}"><div>${esc(l[0])}<small>${esc(l[1])}</small></div><span class="go">→</span></div>`).join("")}</div>
+    <div style="overflow:hidden"><div class="strip">${[...b.strip, ...b.strip].map(s => `<img src="${s}" alt="">`).join("")}</div></div>
+    <div class="ft">Modelo ilustrativo · ArtCode</div>
+  </div>`;
+}
+
+/* rolagem ao passar o mouse */
+function setupVP(vp) {
+  const sizer = vp.querySelector(".sizer"), inner = vp.querySelector(".inner");
+  const base = +vp.dataset.base;
+  inner.style.width = base + "px";
+  const measure = () => {
+    const w = vp.clientWidth, h = vp.clientHeight;
+    if (!w) return;
+    const s = w / base, H = inner.offsetHeight, d = Math.max(0, H * s - h);
+    vp.style.setProperty("--s", s); vp.style.setProperty("--d", d + "px");
+    vp.style.setProperty("--dur", Math.min(36, Math.max(8, d / s / 220)).toFixed(2) + "s");
+    inner.style.setProperty("--vph", h / s + "px");
+    sizer.style.height = H * s + "px";
+  };
+  if (!vp._ro) { vp._ro = new ResizeObserver(measure); vp._ro.observe(vp); vp._ro.observe(inner);
+    vp.addEventListener("click", () => vp.classList.toggle("is-scrolling"));
+    vp.addEventListener("mouseleave", () => vp.classList.remove("is-scrolling")); }
+  measure();
+}
+function fill(vp, m, kind) {
+  vp.classList.remove("is-scrolling");
+  vp.querySelector(".inner").innerHTML = kind === "bio" ? bioHTML(m) : siteHTML(m);
+  setupVP(vp);
+}
+function playIntro(vp) {
+  const ms = vp.querySelector(".ms"); if (!ms || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  ms.classList.remove("play"); void ms.offsetWidth; ms.classList.add("play");
+}
+
+// hero
+document.querySelectorAll(".hero-stage .vp").forEach(vp => fill(vp, MODELS[+vp.dataset.model], vp.dataset.kind));
+setTimeout(() => { const v = document.querySelector(".hs-browser .vp"); playIntro(v); }, 400);
+
+// vitrine
+const tabs = document.getElementById("tabs"), side = document.getElementById("side");
+const showSite = document.getElementById("showSite"), showMobile = document.getElementById("showMobile");
+function sideHTML(m) {
+  return `<div class="seg">${esc(m.seg)}</div><h3>${esc(m.name)}</h3><p>${esc(m.sub)}</p>
+    <div><h4>Paleta</h4><div class="swatches">${m.swatches.map(s => `<span style="background:${s[0]}"><small style="color:${lum(s[0]) > .55 ? "#111" : "#fff"}">${esc(s[1])}</small></span>`).join("")}</div></div>
+    <div><h4>Tipografia</h4><div class="typo"><span class="aa" style="font-family:${m.vars["--fd"]}">Aa</span><small><b style="display:block;color:#111">${esc(m.font[0])}</b>${esc(m.font[1])}</small></div></div>
+    <div><h4>O que pensamos para este corretor</h4><ul class="made">${m.made.map(x => `<li><div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div></li>`).join("")}</ul></div>
+    <a class="btn btn-red" href="#quiz" style="align-self:flex-start"><span>Quero um site assim</span><span class="arr"><svg width="16" height="16"><use href="#arr"/></svg></span></a>`;
+}
+function selectModel(i) {
+  const m = MODELS[i];
+  [...tabs.children].forEach((t, j) => t.setAttribute("aria-selected", String(i === j)));
+  document.getElementById("showUrl").textContent = m.url;
+  fill(showSite, m, "site"); fill(showMobile, m, "site");
+  side.innerHTML = sideHTML(m);
+  playIntro(showSite); playIntro(showMobile);
+}
+MODELS.forEach((m, i) => {
+  const b = document.createElement("button");
+  b.className = "tab"; b.type = "button"; b.setAttribute("role", "tab");
+  b.innerHTML = `<span class="sw" style="background:${m.swatches[1][0]};box-shadow:0 0 0 3px ${m.swatches[0][0]}"></span>${esc(m.name)} <small style="opacity:.6;font-weight:600">${esc(m.short)}</small>`;
+  b.addEventListener("click", () => selectModel(i));
+  tabs.appendChild(b);
+});
+selectModel(0);
+
+// bios
+const bios = document.getElementById("bios");
+MODELS.forEach(m => {
+  const card = document.createElement("div");
+  card.className = "bio-card reveal";
+  card.innerHTML = `<div class="phone"><div class="vp" data-base="390"><div class="sizer"><div class="inner"></div></div></div></div><h3>${esc(m.name)}</h3><p>${esc(m.bio.tg)}</p>`;
+  bios.appendChild(card);
+  fill(card.querySelector(".vp"), m, "bio");
+});
+
+// entrada suave das seções
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 }) : null;
+document.querySelectorAll(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+
+/* ---------- quiz ---------- */
+const form = document.getElementById("quiz-form");
+const steps = [...form.querySelectorAll(".q-step")];
+const answers = {};
+let cur = 0;
+const bar = document.getElementById("q-bar"), count = document.getElementById("q-count"), back = document.getElementById("q-back"), nav = document.getElementById("q-nav");
+function show(i) {
+  cur = i;
+  steps.forEach((s, j) => { s.hidden = j !== i; });
+  const total = steps.length - 1;
+  bar.style.width = Math.min(100, (i / total) * 100) + "%";
+  count.textContent = i < total ? `Pergunta ${i + 1} de ${total}` : "Pronto";
+  back.hidden = i === 0 || i === total;
+  nav.style.display = i === total ? "none" : "flex";
+  nav.lastElementChild.style.display = steps[i].dataset.q === "contato" ? "none" : "";
+}
+form.querySelectorAll(".opt").forEach(o => o.addEventListener("click", () => {
+  const step = o.closest(".q-step");
+  step.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", String(x === o)));
+  answers[step.dataset.q] = o.dataset.v;
+  setTimeout(() => show(cur + 1), 260);
+}));
+back.addEventListener("click", () => show(Math.max(0, cur - 1)));
+
+const onlyDigits = s => s.replace(/\D/g, "");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const nome = form.nome.value.trim(), whats = onlyDigits(form.whatsapp.value), insta = form.instagram.value.trim().replace(/^@?/, "@");
+  const err = document.getElementById("f-err");
+  [form.nome, form.whatsapp, form.instagram].forEach(f => f.removeAttribute("aria-invalid"));
+  if (!nome) { form.nome.setAttribute("aria-invalid", "true"); err.textContent = "Escreva seu nome."; form.nome.focus(); return; }
+  if (whats.length < 10 || whats.length > 13) { form.whatsapp.setAttribute("aria-invalid", "true"); err.textContent = "Confira o WhatsApp com DDD."; form.whatsapp.focus(); return; }
+  if (insta.length < 2) { form.instagram.setAttribute("aria-invalid", "true"); err.textContent = "Escreva o @ do seu Instagram."; form.instagram.focus(); return; }
+  if (!document.getElementById("f-ok").checked) { err.textContent = "Marque a autorização de contato para enviar."; return; }
+  err.textContent = "";
+  const btn = document.getElementById("f-send"); btn.disabled = true; btn.firstElementChild.textContent = "Enviando…";
+  const lead = { ...answers, nome, whatsapp: whats, instagram: insta, enviado_em: new Date().toISOString(), origem: location.href };
+  try {
+    if (CONFIG.formEndpoint) {
+      const r = await fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(lead) });
+      if (!r.ok) throw new Error("status " + r.status);
+    } else {
+      console.warn("CONFIG.formEndpoint vazio: o lead não foi enviado.", lead);
+    }
+    show(steps.length - 1);
+  } catch (x) {
+    err.textContent = "Não conseguimos enviar agora. Tente de novo em alguns segundos.";
+    btn.disabled = false; btn.firstElementChild.textContent = "Enviar respostas";
+  }
+});
+show(0);
+</script>
+</body>
+</html>
