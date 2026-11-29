@@ -10,6 +10,11 @@
 <link rel="icon" href="logo-felipe.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}
 @media (max-width: 520px) { .compare { font-size: 13px; table-layout: fixed; } .compare th, .compare td { padding: 9px 5px; overflow-wrap: anywhere; } .compare td:first-child { width: 26%; } }
+
+.hide-price { filter: blur(7px); opacity: .8; cursor: pointer; user-select: none; transition: filter .5s ease, opacity .5s ease; }
+.hide-price.shown { filter: none; opacity: 1; }
+#chart .hide-svg { filter: blur(4px); opacity: .75; }
+.ask-chip { font-style: normal; font-size: 11px; font-weight: 700; color: #fff; background: var(--red); padding: 2px 8px; border-radius: 20px; margin-left: 6px; white-space: nowrap; }
 </style>
 <title>Proposta Felipe Costa</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -301,7 +306,7 @@
 <div><h3>Uma venda paga o investimento</h3><p>Comissão de uma única venda comparada ao valor do site e do Google</p></div>
 <div class="vs-mult"><b id="vs-x">2,1</b><span>vezes</span></div>
 </div>
-<div class="vs-row"><span>Investimento</span><div class="vs-bar"><i id="vs-inv"></i></div><b id="vs-inv-v">R$ 2.744</b></div>
+<div class="vs-row"><span>Investimento <em class="ask-chip">valor em Planos</em></span><div class="vs-bar"><i id="vs-inv"></i></div><b id="vs-inv-v" class="hide-price" title="Clique para revelar">R$ 2.744</b></div>
 <div class="vs-row hot"><span>Comissão de 1 venda</span><div class="vs-bar"><i id="vs-sale"></i></div><b id="vs-sale-v">R$ 5.700</b></div>
 </div>
 <div class="chart-head">
@@ -650,6 +655,9 @@ sale.style.width = (state.venda / max * 100) + "%";
 renderChart(entering);
 }
 document.querySelectorAll(".calc input").forEach(i => i.addEventListener("input", () => calc(false)));
+
+let priceShown = false;
+document.getElementById("vs-inv-v").addEventListener("click", e => { priceShown = !priceShown; e.currentTarget.classList.toggle("shown", priceShown); renderChart(false); });
 function niceStep(x) {
 const p = Math.pow(10, Math.floor(Math.log10(x))), f = x / p;
 return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
@@ -689,7 +697,7 @@ s += `<text x="${m.l + 8}" y="${y(venda) - 8}" fill="#FF6B78" font-weight="600">
 s += `<path class="area" d="${areaD}" fill="url(#g-area)"/>`;
 s += `<path class="line" d="${lineD}" fill="none" stroke="#D0021B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#g-glow)"/>`;
 s += `<line class="inv" x1="${m.l}" x2="${W - m.r}" y1="${y(invest)}" y2="${y(invest)}" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="6 5"/>`;
-s += `<text class="late" x="${m.l + 8}" y="${y(invest) - 9}" fill="#FFFFFF" font-weight="600">Investimento ${brl(invest)}</text>`;
+s += `<text class="late" x="${m.l + 8}" y="${y(invest) - 9}" fill="#FFFFFF" font-weight="600">Investimento <tspan class="${priceShown ? "" : "hide-svg"}">${brl(invest)}</tspan></text>`;
 s += `<g class="pop"><circle cx="${x(N)}" cy="${y(eco * N)}" r="5.5" fill="#D0021B"/></g>`;
 s += `<text class="late" x="${x(N) - 10}" y="${y(eco * N) - 13}" text-anchor="end" fill="#FFFFFF" font-weight="800" font-size="${fs + 2}">${brl(eco * N)}</text>`;
 if (isFinite(pay) && pay <= N) {
